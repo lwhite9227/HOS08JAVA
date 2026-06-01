@@ -36,12 +36,35 @@ public class App {
 
        // Consumer to print student details
        Consumer<Student> printStudent = s -> System.out.println(s);
+
+       // Counters for pass/fail classification
+       int passCount = 0;
+       int failCount = 0;
+       double totalGrade = 0.0;
+
+       // Calculate totals and counts before applying any bonus
+       for (Student s : students) {
+           totalGrade += s.grade;
+           if (isPassing.test(s)) {
+               passCount++;
+           } else {
+               failCount++;
+           }
+       }
+
+       // Compute average grade based on original grades
+       double averageGrade = totalGrade / students.length;
+
        System.out.println("Passing Students with Bonus:\n");
        for (Student s : students) {
            if (isPassing.test(s)) {
-              Student updated = applyBonus.apply(s);
-              printStudent.accept(updated);
-            }  
-        
-        }
+               Student updated = applyBonus.apply(s);
+               printStudent.accept(updated);
+           }
+       }
+
+       System.out.println();
+       System.out.println("Number of passing students: " + passCount);
+       System.out.println("Number of failing students: " + failCount);
+       System.out.printf("Average grade before bonus: %.2f%n", averageGrade);
     }}
